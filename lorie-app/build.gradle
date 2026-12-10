@@ -51,10 +51,21 @@ android {
         keyPassword 'xrj45yWGLbsO7W0v'
     }
 
+    // Sign with the host app's key when ZT_KEYSTORE is set (ZeroTermux shares its uid).
+    def ztKeystore = System.getenv("ZT_KEYSTORE")
+    if (ztKeystore) {
+        signingConfigs.create("zeroTermux") {
+            storeFile file(ztKeystore)
+            storePassword System.getenv("ZT_STORE_PASSWORD") ?: '123456'
+            keyAlias System.getenv("ZT_KEY_ALIAS") ?: 'phone1'
+            keyPassword System.getenv("ZT_KEY_PASSWORD") ?: '654321'
+        }
+    }
+
     compileOptions.sourceCompatibility JavaVersion.VERSION_1_9
     compileOptions.targetCompatibility JavaVersion.VERSION_1_9
     buildTypes.configureEach {
-        signingConfig signingConfigs.debug
+        signingConfig ztKeystore ? signingConfigs.getByName("zeroTermux") : signingConfigs.debug
         minifyEnabled true
         shrinkResources true
         proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'

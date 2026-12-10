@@ -1,7 +1,8 @@
 apply plugin: 'com.android.library'
 apply from: "$rootDir/lorie/version.gradle"
 
-def keyStore = project(':lorie-app').android.signingConfigs.debug.storeFile
+def ztKeyStore = System.getenv('ZT_KEYSTORE')
+def keyStore = ztKeyStore ? new File(ztKeyStore) : project(':lorie-app').android.signingConfigs.debug.storeFile
 def commit = "git rev-parse HEAD\n".execute().getText().trim() ?: (System.getenv('CURRENT_COMMIT') ?: "NO_COMMIT")
 
 ext.targetApplicationId = "com.termux.x11"

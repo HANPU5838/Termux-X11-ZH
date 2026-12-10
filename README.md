@@ -253,3 +253,20 @@ Check how `shell-loader/src/main/java/com/termux/x11/Loader.java` works.
 
 # License
 Released under the [GPLv3 license](https://www.gnu.org/licenses/gpl-3.0.html).
+
+---
+
+## 正式版
+
+- Release `v1.0.0` 提供两项资产：
+  - `termux-x11-sharedUid-release.apk`：与 ZeroTermux 同证书签名的 sharedUid 变体
+  - `termux-x11-loader-arm64`：配套 loader，安装到 `$PREFIX/bin/termux-x11`
+- 仅供 ZeroTermux / Droidspaces 组合使用，不替代上游官方包
+
+## 简体中文汉化版说明
+
+本仓库是 [termux/termux-x11](https://github.com/termux/termux-x11) 的简体中文汉化分支，维护者 HANPU5838。
+
+- 新增 `lorie/src/main/res/values-zh-rCN/`，覆盖应用内全部界面文案（设置项、通知、按键栏、对用户操作的响应等）与下拉选项。
+- 仅新增资源文件，不改动任何 Java/C++ 代码与逻辑，随时可与上游同步。
+- 构建产物由 GitHub Actions 自动编译，可在 Actions 页面的 Artifacts 中下载 `termux-x11-default-debug.apk`。

@@ -1,0 +1,71 @@
+name: sharedUid-release
+
+on:
+  workflow_dispatch:
+  push:
+    tags: [ 'zt-v*', 'v*' ]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+
+      - uses: gradle/actions/wrapper-validation@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Fetch submodules
+        run: git submodule update --init --recursive --jobs 8 --depth 1
+
+      - name: Fetch ZeroTermux keystore
+        run: |
+          curl -fsSL --retry 3 \
+            https://raw.githubusercontent.com/HANPU5838/ZeroTermux/main/phone.jks \
+            -o "$RUNNER_TEMP/phone.jks"
+
+      - name: Build
+        env:
+          ZT_KEYSTORE: ${{ runner.temp }}/phone.jks
+        run: ./gradlew --no-daemon :lorie-app:assembleSharedUidRelease :shell-loader:assembleRelease
+
+      - name: Collect artifacts
+        run: |
+          set -e
+          APK=$(find lorie-app/build/outputs/apk/sharedUid/release -name '*.apk' | head -1)
+          cp "$APK" termux-x11-sharedUid-release.apk
+          LOADER=$(find shell-loader/build -type f -name loader | head -1)
+          test -n "$LOADER"
+          cp "$LOADER" termux-x11-loader-arm64
+          chmod 755 termux-x11-loader-arm64
+          BT=$(ls "$ANDROID_HOME"/build-tools | sort -V | tail -1)
+          "$ANDROID_HOME/build-tools/$BT/apksigner" verify --print-certs termux-x11-sharedUid-release.apk | head -3
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: termux-x11-sharedUid-release
+          path: |
+            termux-x11-sharedUid-release.apk
+            termux-x11-loader-arm64
+
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || \
+            gh release create "$GITHUB_REF_NAME" --title "ZeroTermux 兼容版 $GITHUB_REF_NAME" \
+              --notes "sharedUid 变体（ZeroTermux 证书签名）与配套 loader。"
+          gh release upload "$GITHUB_REF_NAME" \
+            termux-x11-sharedUid-release.apk \
+            termux-x11-loader-arm64 \
+            --clobber
