@@ -1,5 +1,6 @@
 package com.termux.x11.utils;
 
+import com.termux.x11.R;
 import static com.termux.x11.extrakeys.ExtraKeysConstants.PRIMARY_KEY_CODES_FOR_STRINGS;
 import static java.nio.charset.StandardCharsets.UTF_8;
 

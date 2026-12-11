@@ -11,6 +11,7 @@ import android.view.accessibility.AccessibilityEvent;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 
+import com.termux.x11.R;
 import com.termux.x11.MainActivity;
 
 public class KeyInterceptor extends AccessibilityService {
