@@ -34,7 +34,7 @@ android {
         buildConfigField "String", "APPLICATION_ID", "\"${hostApplicationId}\""
 
         consumerProguardFiles 'proguard-rules.pro'
-        externalNativeBuild.cmake.arguments "-DLOADER=$rootDir/shell-loader/src/main/c/loader.cpp", "-DAIDL_HEADERS=$aidlHeaders", "-DAPPLICATION_ID=$hostApplicationId"
+        externalNativeBuild.cmake.arguments "-DLOADER=$rootDir/shell-loader/src/main/c/loader.cpp", "-DAIDL_HEADERS=$aidlHeaders", "-DAPPLICATION_ID=$hostApplicationId", "-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON"
     }
 
     compileOptions.sourceCompatibility JavaVersion.VERSION_1_9

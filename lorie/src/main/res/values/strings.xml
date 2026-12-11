@@ -130,4 +130,12 @@ E.g. <b>META</b> for <i>META key</i>, \n
     <string name="lorie_pref_summary_requiresTrackpadAndNative">Requires "Touchscreen input mode" to be "Trackpad" and "Display resolution mode" to be not "native"</string>
     <string name="lorie_pref_summary_screenIdleTimeoutConflict">⚠️ System screen timeout (%s) is longer and takes priority</string>
     <string name="lorie_pref_screenIdleTimeoutSystem">System (%s)</string>
+    <string name="copied_to_clipboard">Copied to clipboard</string>
+    <string name="wrong_resolution_format">Wrong resolution format</string>
+    <string name="permission_denied">Permission denied</string>
+    <string name="write_secure_settings_message">Android requires WRITE_SECURE_SETTINGS permission to start accessibility service automatically.\nPlease, launch this command using ADB:\n%1$s</string>
+    <string name="extra_keys_config_title">Extra keys config</string>
+    <string name="reset">Reset</string>
+    <string name="extra_keys_load_error">Could not load and set the "extra-keys" property from the properties file: %1$s</string>
+    <string name="extra_keys_create_error">Can\'t create default extra keys</string>
 </resources>

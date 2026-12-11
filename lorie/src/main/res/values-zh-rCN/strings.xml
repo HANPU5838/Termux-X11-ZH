@@ -130,4 +130,12 @@
     <string name="lorie_pref_summary_requiresTrackpadAndNative">需要把“触摸屏输入模式”设为“触控板”，且“显示分辨率模式”不为“原生”</string>
     <string name="lorie_pref_summary_screenIdleTimeoutConflict">⚠️ 系统的屏幕超时（%s）更长，会优先生效</string>
     <string name="lorie_pref_screenIdleTimeoutSystem">系统（%s）</string>
+    <string name="copied_to_clipboard">已复制到剪贴板</string>
+    <string name="wrong_resolution_format">分辨率格式不正确</string>
+    <string name="permission_denied">权限被拒绝</string>
+    <string name="write_secure_settings_message">Android 需要 WRITE_SECURE_SETTINGS 权限才能自动启动无障碍服务。\n请通过 ADB 执行以下命令：\n%1$s</string>
+    <string name="extra_keys_config_title">附加按键配置</string>
+    <string name="reset">重置</string>
+    <string name="extra_keys_load_error">无法从配置文件读取并设置 “extra-keys” 属性：%1$s</string>
+    <string name="extra_keys_create_error">无法创建默认附加按键</string>
 </resources>
